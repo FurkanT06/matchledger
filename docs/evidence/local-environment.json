@@ -1,0 +1,30 @@
+{
+  "cpp": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "release_flags": [
+      "-std=c++20",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-I",
+      "./cpp/include",
+      "-O2"
+    ],
+    "sanitizers_built": true
+  },
+  "java": {
+    "compiler": "javac 21.0.13.1",
+    "fallback_reason": "Java 21 compiler image lacks --release metadata; using its Java 21 platform API.",
+    "runtime": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+    "version_flags": [
+      "--source",
+      "21",
+      "--target",
+      "21"
+    ]
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "source_sha256": "5e3962b12775c9134222dad1dd9e2ee9799b1f971bc58a96954ac814fa08d12b"
+}

@@ -1,0 +1,89 @@
++ python3 scripts/build.py
++ g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -I ./cpp/include -O2 ./cpp/src/engine.cpp ./cpp/src/journal.cpp ./cpp/src/main.cpp -o ./build/matchledger-core
++ g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -I ./cpp/include -O2 -DMATCHLEDGER_TESTING ./cpp/src/engine.cpp ./cpp/src/journal.cpp ./cpp/src/main.cpp -o ./build/matchledger-test-core
++ g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -I ./cpp/include -O2 ./cpp/src/engine.cpp ./cpp/src/journal.cpp ./cpp/tests/test_main.cpp -o ./build/matchledger-cpp-tests
++ g++ -std=c++20 -Wall -Wextra -Wpedantic -Werror -I ./cpp/include -O2 ./cpp/src/engine.cpp ./cpp/src/journal.cpp ./cpp/tests/benchmark_main.cpp -o ./build/matchledger-native-bench
++ /usr/bin/java -XX:-UsePerfData com.sun.tools.javac.Main @./build/javac.args
+Java 21 compiler image lacks --release metadata; using its Java 21 platform API.
++ /usr/bin/java -XX:-UsePerfData com.sun.tools.javac.Main @./build/javac.args
+Build complete.
++ ./build/matchledger-cpp-tests
+PASS strict command parser and bounds
+PASS buy matching: better price then FIFO
+PASS sell matching: better price then FIFO
+PASS partial fill rests at taker limit with original arrival
+PASS IOC expiry and permanent accepted IDs
+PASS cancellation handles middle and partial orders
+PASS exact retry and request conflict
+PASS business rejection replays after state changes
+PASS active cap precedes matching and preserves rejected ID
+PASS request cap allows reads and exact retries
+PASS book aggregation, depth and deterministic state order
+PASS large integer quantity conservation
+PASS 5000 seeded operations preserve internal invariants
+PASS standard CRC-32 check vectors
+PASS durable replay and recovered idempotency
+PASS unterminated final frame truncation and append
+PASS complete corrupt frame is never skipped
+PASS journal header, sequence, syntax and byte bounds
+PASS journal exclusive lock and regular-file guards
+C++ unit tests: 19 groups, 168 explicit checks passed
++ java -XX:-UsePerfData --add-modules jdk.httpserver -ea -cp ./build/java matchledger.GatewayTests
+PASS strict JSON and UTF-8
+PASS DTO validation and canonical protocol
+PASS native startup contract
+PASS bounded queue admission
+PASS expiry before native dispatch
+PASS timeout retains native execution ownership
+PASS read timeout has no mutation uncertainty
+matchledger: native transport failed (IOException).
+PASS native EOF drains pending work
+matchledger: native transport failed (IllegalArgumentException).
+PASS native response correlation fails closed
+PASS shutdown resolves queued and running outcomes
+PASS sequence metrics do not regress on replay
+PASS real HTTP boundary with injected transport
+PASS HTTP admission permits restored after timeout
+Java gateway tests passed: 13 groups, 165 explicit checks.
++ python3 -m unittest discover -s python/tests -v
+test_native_numeric_and_identifier_edges_match_model (test_differential.DifferentialIntegrationTests.test_native_numeric_and_identifier_edges_match_model) ... ok
+test_twelve_histories_compare_every_response_and_complete_state (test_differential.DifferentialIntegrationTests.test_twelve_histories_compare_every_response_and_complete_state) ... ok
+test_commit_without_response_is_recovered_and_retry_is_idempotent (test_http_integration.HttpCrashTests.test_commit_without_response_is_recovered_and_retry_is_idempotent) ... ok
+test_complete_body_byte_limit_including_chunked_encoding (test_http_integration.HttpIntegrationTests.test_complete_body_byte_limit_including_chunked_encoding) ... ok
+test_concurrent_identical_requests_execute_once (test_http_integration.HttpIntegrationTests.test_concurrent_identical_requests_execute_once) ... ok
+test_concurrent_unique_requests_have_one_reconstructable_sequence (test_http_integration.HttpIntegrationTests.test_concurrent_unique_requests_have_one_reconstructable_sequence) ... ok
+test_conflicting_request_and_terminal_order_have_explicit_status (test_http_integration.HttpIntegrationTests.test_conflicting_request_and_terminal_order_have_explicit_status) ... ok
+test_content_type_routes_methods_query_bounds_and_headers (test_http_integration.HttpIntegrationTests.test_content_type_routes_methods_query_bounds_and_headers) ... ok
+test_deadline_header_bounds_and_health_metrics_are_real (test_http_integration.HttpIntegrationTests.test_deadline_header_bounds_and_health_metrics_are_real) ... ok
+test_generated_mutations_match_independent_model_over_real_http (test_http_integration.HttpIntegrationTests.test_generated_mutations_match_independent_model_over_real_http) ... ok
+test_json_schema_duplicates_utf8_and_integer_boundaries_do_not_mutate (test_http_integration.HttpIntegrationTests.test_json_schema_duplicates_utf8_and_integer_boundaries_do_not_mutate) ... ok
+test_real_price_time_matching_cancel_and_reopen (test_http_integration.HttpIntegrationTests.test_real_price_time_matching_cancel_and_reopen) ... ok
+test_shutdown_releases_native_writer_lock (test_http_integration.HttpIntegrationTests.test_shutdown_releases_native_writer_lock) ... ok
+test_complete_checksum_corruption_fails_without_rewriting_file (test_native_recovery.NativeRecoveryTests.test_complete_checksum_corruption_fails_without_rewriting_file) ... ok
+test_existing_nonjournal_file_is_preserved (test_native_recovery.NativeRecoveryTests.test_existing_nonjournal_file_is_preserved) ... ok
+test_incomplete_final_record_is_removed_before_further_append (test_native_recovery.NativeRecoveryTests.test_incomplete_final_record_is_removed_before_further_append) ... ok
+test_one_exclusive_writer_and_clean_lock_release (test_native_recovery.NativeRecoveryTests.test_one_exclusive_writer_and_clean_lock_release) ... ok
+test_oversized_protocol_line_cannot_execute_its_suffix (test_native_recovery.NativeRecoveryTests.test_oversized_protocol_line_cannot_execute_its_suffix) ... ok
+test_real_crash_boundaries_retry_without_duplicate_fills (test_native_recovery.NativeRecoveryTests.test_real_crash_boundaries_retry_without_duplicate_fills) ... ok
+test_release_binary_has_no_active_crash_hook (test_native_recovery.NativeRecoveryTests.test_release_binary_has_no_active_crash_hook) ... ok
+test_reopen_preserves_full_state_and_original_retry_outcome (test_native_recovery.NativeRecoveryTests.test_reopen_preserves_full_state_and_original_retry_outcome) ... ok
+test_valid_checksum_cannot_hide_a_sequence_gap (test_native_recovery.NativeRecoveryTests.test_valid_checksum_cannot_hide_a_sequence_gap) ... ok
+test_active_limit_precedes_crossing_and_does_not_reserve_rejected_id (test_oracle.OracleTests.test_active_limit_precedes_crossing_and_does_not_reserve_rejected_id) ... ok
+test_business_rejection_replays_after_state_changes (test_oracle.OracleTests.test_business_rejection_replays_after_state_changes) ... ok
+test_command_limit_keeps_reads_and_exact_retries (test_oracle.OracleTests.test_command_limit_keeps_reads_and_exact_retries) ... ok
+test_conflicting_request_never_advances_or_reserves_order (test_oracle.OracleTests.test_conflicting_request_never_advances_or_reserves_order) ... ok
+test_differential_gate_preserves_json_types_and_rejects_duplicate_keys (test_oracle.OracleTests.test_differential_gate_preserves_json_types_and_rejects_duplicate_keys) ... ok
+test_generator_is_reproducible_and_exercises_declared_categories (test_oracle.OracleTests.test_generator_is_reproducible_and_exercises_declared_categories) ... ok
+test_identical_retry_returns_original_sequence_detached_from_caller (test_oracle.OracleTests.test_identical_retry_returns_original_sequence_detached_from_caller) ... ok
+test_ioc_expiry_cancel_and_conservation (test_oracle.OracleTests.test_ioc_expiry_cancel_and_conservation) ... ok
+test_order_ids_stay_reserved_after_terminal_outcomes (test_oracle.OracleTests.test_order_ids_stay_reserved_after_terminal_outcomes) ... ok
+test_price_priority_fifo_and_maker_price (test_oracle.OracleTests.test_price_priority_fifo_and_maker_price) ... ok
+test_protocol_rejects_ambiguous_or_out_of_bounds_inputs (test_oracle.OracleTests.test_protocol_rejects_ambiguous_or_out_of_bounds_inputs) ... ok
+test_sell_taker_prefers_highest_bid_and_partial_gtc_rests (test_oracle.OracleTests.test_sell_taker_prefers_highest_bid_and_partial_gtc_rests) ... ok
+test_state_and_depth_ordering_aggregate_price_levels (test_oracle.OracleTests.test_state_and_depth_ordering_aggregate_price_levels) ... ok
+
+----------------------------------------------------------------------
+Ran 35 tests in 6.388s
+
+OK
+All requested checks passed.

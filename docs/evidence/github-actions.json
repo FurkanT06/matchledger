@@ -1,0 +1,204 @@
+{
+  "source_commit": "f49bf8dc20de178aff282996a37245c57e58650a",
+  "source_tree": "110ad7eb10df7f607788d1048d84b4e0881b4723",
+  "source_fingerprint_sha256": "5e3962b12775c9134222dad1dd9e2ee9799b1f971bc58a96954ac814fa08d12b",
+  "workflow": {
+    "id": 46573720585,
+    "name": "MatchLedger",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/FurkanT06/engineering-lab/actions/runs/46573720585",
+    "head_sha": "f49bf8dc20de178aff282996a37245c57e58650a",
+    "event": "push",
+    "completed_at_utc": "2026-12-01T04:11:14Z"
+  },
+  "jobs": [
+    {
+      "id": 142390877258,
+      "name": "Java 21 / C++20 / Python 3.11",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build and verify all three languages",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build and verify with address, undefined, and leak sanitizers",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Run actual HTTP and crash recovery demonstration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the native measurement path",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the durable HTTP measurement path",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve build, demo, and raw smoke measurements",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 142390877503,
+      "name": "Java 21 / C++20 / Python 3.12",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build and verify all three languages",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Build and verify with address, undefined, and leak sanitizers",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actual HTTP and crash recovery demonstration",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the native measurement path",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the durable HTTP measurement path",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve build, demo, and raw smoke measurements",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "observed_runtimes": {
+    "python_311": "3.11.18",
+    "python_312": "3.12.16",
+    "java": "Eclipse Temurin 21.0.13+2",
+    "runner_setting": "ubuntu-24.04"
+  },
+  "sanitizer_evidence": {
+    "job_id": 142390877503,
+    "command": "python scripts/check.py --sanitizers",
+    "result": "success",
+    "leak_detection": "Enabled by the checked-in script default; no --no-leak-check flag was used.",
+    "scope": "Native unit suite and 1000-command independent differential run under AddressSanitizer/UndefinedBehaviorSanitizer with leak detection enabled."
+  },
+  "artifacts": [
+    {
+      "id": 15451996714,
+      "name": "matchledger-python-3.12",
+      "size_in_bytes": 11032,
+      "digest": "sha256:6eddfa131b7693e1d95b3c87abbf8a778829f5554509bdbea25a1db148a84532",
+      "expires_at": "2026-12-15T04:11:10Z"
+    },
+    {
+      "id": 15451861511,
+      "name": "matchledger-python-3.11",
+      "size_in_bytes": 10911,
+      "digest": "sha256:a881ef90d9be21f65298cb948fa714b8793034547efac06dd6e97fad624a4a99",
+      "expires_at": "2026-12-15T04:10:19Z"
+    }
+  ],
+  "selected_log_lines": [
+    "2026-12-01T04:09:48.6396539Z ##[group]Run python scripts/check.py --sanitizers",
+    "2026-12-01T04:10:48.0665495Z C++ unit tests: 19 groups, 168 explicit checks passed",
+    "2026-12-01T04:10:53.1853827Z Java gateway tests passed: 13 groups, 165 explicit checks.",
+    "2026-12-01T04:11:05.6307367Z Ran 35 tests in 11.657s",
+    "2026-12-01T04:11:05.9776791Z C++ unit tests: 19 groups, 168 explicit checks passed",
+    "2026-12-01T04:11:05.9825455Z + /opt/hostedtoolcache/Python/3.12.16/x64/bin/python -m matchledger_tools.differential --engine /home/runner/work/engineering-lab/engineering-lab/matchledger/build/matchledger-core-sanitized --seed 20261130 --steps 1000",
+    "2026-12-01T04:11:06.7791119Z All requested checks passed.",
+    "2026-12-01T04:11:08.4531376Z PASS: real HTTP executed 4 @ 100, 7 @ 100, then 2 @ 105 in price/time order.",
+    "2026-12-01T04:11:08.4533780Z PASS: exact retry returned the original receipt; changed request returned HTTP 409.",
+    "2026-12-01T04:11:08.4535053Z PASS: 32 submitted = 2 × 13 matched + 6 cancelled + 0 expired + 0 open",
+    "2026-12-01T04:11:08.4536057Z PASS: crash after fsync reported an unknown outcome; restart and same-ID retry preserved exactly one fill."
+  ],
+  "other_workflows_on_source_commit": [
+    {
+      "id": 46573720714,
+      "name": "Engineering checks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/FurkanT06/engineering-lab/actions/runs/46573720714"
+    },
+    {
+      "id": 46573721035,
+      "name": "KnownThen checks",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/FurkanT06/engineering-lab/actions/runs/46573721035"
+    }
+  ],
+  "interpretation": "Actual completed GitHub jobs and logs. Smoke benchmark artifacts validate execution paths; local committed baseline reports contain the larger recorded workload. This evidence does not claim exhaustive correctness or production readiness."
+}

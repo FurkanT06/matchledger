@@ -1,0 +1,50 @@
+{
+  "recorded_at": "2026-12-01T00:25:00.684377-05:00",
+  "scope": "Fresh build and tests from the standalone repository root; synthetic inputs only",
+  "commands": [
+    "python3 scripts/check.py",
+    "python3 scripts/demo.py --output build/demo-standalone.json"
+  ],
+  "build": {
+    "python": "3.12.14",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "source_sha256": "5e3962b12775c9134222dad1dd9e2ee9799b1f971bc58a96954ac814fa08d12b",
+    "cpp": {
+      "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+      "release_flags": [
+        "-std=c++20",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-I",
+        "./cpp/include",
+        "-O2"
+      ],
+      "sanitizers_built": false
+    },
+    "java": {
+      "compiler": "javac 21.0.13.1",
+      "runtime": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+      "version_flags": [
+        "--source",
+        "21",
+        "--target",
+        "21"
+      ],
+      "fallback_reason": "Java 21 compiler image lacks --release metadata; using its Java 21 platform API."
+    }
+  },
+  "observed_results": {
+    "cpp_groups": 19,
+    "cpp_explicit_checks": 168,
+    "java_groups": 13,
+    "java_explicit_checks": 165,
+    "python_test_cases": 35,
+    "generated_commands_compared": 12000,
+    "complete_state_comparisons": 12012,
+    "real_http_crash_demo_passed": true
+  },
+  "sanitizers_rerun_during_extraction": false,
+  "remote_ci_result": "Not asserted by this local record; consult the standalone Actions workflow."
+}

@@ -1,0 +1,65 @@
+name: MatchLedger
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Java 21 / C++20 / Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build and verify all three languages
+        if: matrix.python == '3.11'
+        run: python scripts/check.py
+      - name: Build and verify with address, undefined, and leak sanitizers
+        if: matrix.python == '3.12'
+        run: python scripts/check.py --sanitizers
+      - name: Run actual HTTP and crash recovery demonstration
+        run: python scripts/demo.py --output build/demo-ci.json
+      - name: Verify the native measurement path
+        env:
+          PYTHONPATH: python
+        run: >-
+          python -m matchledger_tools.benchmark
+          --engine build/matchledger-core
+          --native-benchmark build/matchledger-native-bench
+          --steps 1000 --protocol-steps 200 --trials 1
+          --output build/native-benchmark-ci.json
+      - name: Verify the durable HTTP measurement path
+        env:
+          PYTHONPATH: python
+        run: >-
+          python -m matchledger_tools.http_benchmark
+          --requests 100 --warmup 20 --trials 1
+          --output build/http-benchmark-ci.json
+      - name: Preserve build, demo, and raw smoke measurements
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: matchledger-python-${{ matrix.python }}
+          path: |
+            build/build-info.json
+            build/*-ci.json
+            build/*-ci.md
+          if-no-files-found: warn
+          retention-days: 14

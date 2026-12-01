@@ -1,0 +1,359 @@
+{
+  "crash": {
+    "after_retry": {
+      "active_orders": 1,
+      "cancelled_quantity": 0,
+      "code": "OK",
+      "expired_quantity": 0,
+      "matched_quantity": 3,
+      "ok": true,
+      "open_quantity": 2,
+      "recorded_requests": 2,
+      "seen_orders": 2,
+      "sequence": 2,
+      "submitted_quantity": 8,
+      "trades": 1
+    },
+    "before_retry": {
+      "active_orders": 1,
+      "cancelled_quantity": 0,
+      "code": "OK",
+      "expired_quantity": 0,
+      "matched_quantity": 3,
+      "ok": true,
+      "open_quantity": 2,
+      "recorded_requests": 2,
+      "seen_orders": 2,
+      "sequence": 2,
+      "submitted_quantity": 8,
+      "trades": 1
+    },
+    "book_after": {
+      "asks": [
+        {
+          "orders": 1,
+          "price": 100,
+          "quantity": 2
+        }
+      ],
+      "bids": [],
+      "code": "OK",
+      "depth": 10,
+      "ok": true,
+      "sequence": 2
+    },
+    "fault_binary": "matchledger-test-core (separate test-only build)",
+    "fault_point": "after journal fsync, before applying/responding",
+    "observed_http_status": 503,
+    "recovered_retry": {
+      "cancelled": 0,
+      "code": "OK",
+      "expired": 0,
+      "filled": 3,
+      "ok": true,
+      "order_id": "taker",
+      "recorded": true,
+      "remaining": 0,
+      "replayed": true,
+      "request_id": "lost-response",
+      "sequence": 2,
+      "status": "FILLED",
+      "trades": [
+        {
+          "maker_id": "maker",
+          "price": 100,
+          "quantity": 3,
+          "taker_id": "taker"
+        }
+      ]
+    },
+    "scope": "Actual process exit and restart; not an arbitrary physical power-loss test.",
+    "uncertain_response": {
+      "code": "ENGINE_UNAVAILABLE",
+      "message": "Native engine is unavailable; restart the gateway after checking its journal.",
+      "ok": false,
+      "outcome": "unknown",
+      "request_id": "lost-response",
+      "retry_same_request": true
+    }
+  },
+  "format_version": 1,
+  "normal": {
+    "accounting": "32 submitted = 2 \u00d7 13 matched + 6 cancelled + 0 expired + 0 open",
+    "changed_retry": {
+      "cancelled": 0,
+      "code": "REQUEST_CONFLICT",
+      "expired": 0,
+      "filled": 0,
+      "ok": false,
+      "order_id": "buyer",
+      "recorded": false,
+      "remaining": 0,
+      "replayed": false,
+      "request_id": "r4",
+      "sequence": 5,
+      "status": "REJECTED",
+      "trades": []
+    },
+    "exact_retry": {
+      "cancelled": 0,
+      "code": "OK",
+      "expired": 0,
+      "filled": 13,
+      "ok": true,
+      "order_id": "buyer",
+      "recorded": true,
+      "remaining": 0,
+      "replayed": true,
+      "request_id": "r4",
+      "sequence": 4,
+      "status": "FILLED",
+      "trades": [
+        {
+          "maker_id": "first",
+          "price": 100,
+          "quantity": 4,
+          "taker_id": "buyer"
+        },
+        {
+          "maker_id": "second",
+          "price": 100,
+          "quantity": 7,
+          "taker_id": "buyer"
+        },
+        {
+          "maker_id": "worse",
+          "price": 105,
+          "quantity": 2,
+          "taker_id": "buyer"
+        }
+      ]
+    },
+    "restart": {
+      "health": {
+        "durable": true,
+        "in_flight": 0,
+        "max_in_flight": 128,
+        "native": {
+          "directory_sync_supported": true,
+          "durable": true,
+          "protocol": 1,
+          "ready": true,
+          "recovered_records": 5,
+          "sequence": 5,
+          "truncated_tail_bytes": 0
+        },
+        "native_running": false,
+        "protocol": 1,
+        "queue_capacity": 64,
+        "queue_size": 0,
+        "ready": true,
+        "sequence": 5,
+        "status": "ready",
+        "uptime_ms": 95
+      },
+      "stats": {
+        "active_orders": 0,
+        "cancelled_quantity": 6,
+        "code": "OK",
+        "expired_quantity": 0,
+        "matched_quantity": 13,
+        "ok": true,
+        "open_quantity": 0,
+        "recorded_requests": 5,
+        "seen_orders": 4,
+        "sequence": 5,
+        "submitted_quantity": 32,
+        "trades": 3
+      }
+    },
+    "steps": [
+      {
+        "book_after": {
+          "asks": [
+            {
+              "orders": 1,
+              "price": 100,
+              "quantity": 4
+            }
+          ],
+          "bids": [],
+          "code": "OK",
+          "depth": 10,
+          "ok": true,
+          "sequence": 1
+        },
+        "command": "ADD\tr1\tfirst\tSELL\t100\t4\tGTC",
+        "http_status": 200,
+        "response": {
+          "cancelled": 0,
+          "code": "OK",
+          "expired": 0,
+          "filled": 0,
+          "ok": true,
+          "order_id": "first",
+          "recorded": true,
+          "remaining": 4,
+          "replayed": false,
+          "request_id": "r1",
+          "sequence": 1,
+          "status": "RESTING",
+          "trades": []
+        }
+      },
+      {
+        "book_after": {
+          "asks": [
+            {
+              "orders": 2,
+              "price": 100,
+              "quantity": 11
+            }
+          ],
+          "bids": [],
+          "code": "OK",
+          "depth": 10,
+          "ok": true,
+          "sequence": 2
+        },
+        "command": "ADD\tr2\tsecond\tSELL\t100\t7\tGTC",
+        "http_status": 200,
+        "response": {
+          "cancelled": 0,
+          "code": "OK",
+          "expired": 0,
+          "filled": 0,
+          "ok": true,
+          "order_id": "second",
+          "recorded": true,
+          "remaining": 7,
+          "replayed": false,
+          "request_id": "r2",
+          "sequence": 2,
+          "status": "RESTING",
+          "trades": []
+        }
+      },
+      {
+        "book_after": {
+          "asks": [
+            {
+              "orders": 2,
+              "price": 100,
+              "quantity": 11
+            },
+            {
+              "orders": 1,
+              "price": 105,
+              "quantity": 8
+            }
+          ],
+          "bids": [],
+          "code": "OK",
+          "depth": 10,
+          "ok": true,
+          "sequence": 3
+        },
+        "command": "ADD\tr3\tworse\tSELL\t105\t8\tGTC",
+        "http_status": 200,
+        "response": {
+          "cancelled": 0,
+          "code": "OK",
+          "expired": 0,
+          "filled": 0,
+          "ok": true,
+          "order_id": "worse",
+          "recorded": true,
+          "remaining": 8,
+          "replayed": false,
+          "request_id": "r3",
+          "sequence": 3,
+          "status": "RESTING",
+          "trades": []
+        }
+      },
+      {
+        "book_after": {
+          "asks": [
+            {
+              "orders": 1,
+              "price": 105,
+              "quantity": 6
+            }
+          ],
+          "bids": [],
+          "code": "OK",
+          "depth": 10,
+          "ok": true,
+          "sequence": 4
+        },
+        "command": "ADD\tr4\tbuyer\tBUY\t105\t13\tIOC",
+        "http_status": 200,
+        "response": {
+          "cancelled": 0,
+          "code": "OK",
+          "expired": 0,
+          "filled": 13,
+          "ok": true,
+          "order_id": "buyer",
+          "recorded": true,
+          "remaining": 0,
+          "replayed": false,
+          "request_id": "r4",
+          "sequence": 4,
+          "status": "FILLED",
+          "trades": [
+            {
+              "maker_id": "first",
+              "price": 100,
+              "quantity": 4,
+              "taker_id": "buyer"
+            },
+            {
+              "maker_id": "second",
+              "price": 100,
+              "quantity": 7,
+              "taker_id": "buyer"
+            },
+            {
+              "maker_id": "worse",
+              "price": 105,
+              "quantity": 2,
+              "taker_id": "buyer"
+            }
+          ]
+        }
+      },
+      {
+        "book_after": {
+          "asks": [],
+          "bids": [],
+          "code": "OK",
+          "depth": 10,
+          "ok": true,
+          "sequence": 5
+        },
+        "command": "CANCEL\tr5\tworse",
+        "http_status": 200,
+        "response": {
+          "cancelled": 6,
+          "code": "OK",
+          "expired": 0,
+          "filled": 0,
+          "ok": true,
+          "order_id": "worse",
+          "recorded": true,
+          "remaining": 0,
+          "replayed": false,
+          "request_id": "r5",
+          "sequence": 5,
+          "status": "CANCELLED",
+          "trades": []
+        }
+      }
+    ]
+  },
+  "passed": true,
+  "recorded_at": "2026-12-01T00:24:40.011691-05:00",
+  "synthetic": true
+}
